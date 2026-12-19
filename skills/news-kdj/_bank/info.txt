@@ -1,0 +1,7 @@
+nama: Carousel News KDJ
+kategori: Carousel
+akun: KDJ
+masukan: Baris News di content planner
+hasil: Carousel 6 slide + caption
+ringkas: Berita viral jadi carousel 6 slide: riset browser, angka terverifikasi, foto cover, dan translasi ke strategi bisnis/karier.
+pembuat: Wafa

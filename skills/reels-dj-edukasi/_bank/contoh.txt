@@ -1,0 +1,3 @@
+# Contoh hasil. Satu baris per contoh:
+# nama-file-gambar.jpg | link postingan | judul singkat
+contoh1.jpg | https://www.instagram.com/reel/DgmS8fmtPcV/ | Kamus CEO: 15 istilah

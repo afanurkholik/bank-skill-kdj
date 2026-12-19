@@ -1,0 +1,7 @@
+nama: Carousel Have vs Haven't
+kategori: Carousel
+akun: DJ
+masukan: Topik perbandingan di planner
+hasil: Carousel 6 slide + caption
+ringkas: Carousel perbandingan dua kebiasaan, tiap slide dua foto atas-bawah (HAVEN'T vs HAVE) dari Google Flow, plus caption.
+pembuat: Wafa

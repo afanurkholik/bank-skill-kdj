@@ -1,0 +1,7 @@
+nama: Audit Performa Instagram
+kategori: Slide
+akun: KDJ / DJ / klien
+masukan: Akun Instagram
+hasil: Deck audit + Excel data
+ringkas: Kumpulkan data postingan lewat browser, analisis performa, lalu susun deck audit + rencana konten dan Excel data pendamping.
+pembuat: Wafa

@@ -1,0 +1,7 @@
+nama: Carousel Teks KDJ
+kategori: Carousel
+akun: KDJ
+masukan: Teks deskripsi di content planner
+hasil: Carousel teks 1080×1350
+ringkas: Carousel teks berlatar terang gaya DJ untuk KDJ: sebab-akibat, mitos-fakta, atau daftar poin, teks diambil apa adanya dari planner.
+pembuat: Wafa
