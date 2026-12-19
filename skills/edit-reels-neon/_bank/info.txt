@@ -1,0 +1,7 @@
+nama: Edit Reels Neon
+kategori: Video
+akun: Talking-head
+masukan: Video mentah landscape
+hasil: Reels 9:16 + ikon neon
+ringkas: Video ngomong ke kamera jadi Reels gaya catatan belajar: ilustrasi ikon neon ala Agus Leo sebagai b-roll, subtitle satu kata, jeda hening dipotong. Font dan SFX diambil dari folder Drive vedit-toolkit.
+pembuat: Wafa
