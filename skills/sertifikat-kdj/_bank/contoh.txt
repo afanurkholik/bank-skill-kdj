@@ -1,0 +1,5 @@
+# Contoh hasil. Satu baris per contoh:
+# nama-file-gambar.jpg | link postingan (atau file di _bank, misal PDF) | judul singkat
+contoh1.jpg | | Inkubasi AI Polbangtan: sertifikat peserta
+contoh2.jpg | | Sertifikat pendamping (nama bergelar panjang)
+contoh3.jpg | | Halaman belakang: materi dan capaian kompetensi

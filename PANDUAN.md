@@ -29,7 +29,7 @@ ringkas: Satu kalimat soal apa yang dikerjakan skill ini.
 pembuat: Nama kamu
 ```
 
-Kategori yang sudah ada: Naskah, Carousel, Video, Slide. Boleh bikin kategori baru kalau memang beda.
+Kategori yang sudah ada: Naskah, Carousel, Video, Slide, Dokumen. Boleh bikin kategori baru kalau memang beda.
 
 ### `_bank/contoh.txt`
 

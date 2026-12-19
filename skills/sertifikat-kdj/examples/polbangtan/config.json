@@ -1,0 +1,107 @@
+{
+ "nama_file_program": "Inkubasi_AI_Polbangtan",
+ "subjudul": "INKUBASI BISNIS DIGITAL BERBASIS AI",
+ "format_nomor": "{n:03d}/KDJ-INK.AI/PBTY/XII/2026",
+ "logo_mitra": [
+  "logo_kementan.png",
+  "logo_polbangtan.png"
+ ],
+ "deskripsi": "telah mengikuti dan menyelesaikan <b>Inkubasi Bisnis Digital Berbasis Artificial Intelligence (AI)</b> bagi Mahasiswa Politeknik Pembangunan Pertanian Yogyakarta Magelang yang diselenggarakan oleh Kampus Dosen Jualan pada 21–23 Desember 2026 dengan total <b>24 jam pelajaran (JPL)</b>.",
+ "deskripsi_pendamping": "telah berperan sebagai <b>Pendamping</b> dalam <b>Inkubasi Bisnis Digital Berbasis Artificial Intelligence (AI)</b> bagi Mahasiswa Politeknik Pembangunan Pertanian Yogyakarta Magelang yang diselenggarakan oleh Kampus Dosen Jualan pada 21–23 Desember 2026 dengan total <b>24 jam pelajaran (JPL)</b>.",
+ "pill_jam": "24 Jam Pelajaran",
+ "pill_tanggal": "21–23 Desember 2026",
+ "tempat_tanggal": "Yogyakarta, 23 Desember 2026",
+ "jabatan_ttd": "Pimpinan Kampus Dosen Jualan",
+ "nama_ttd": "Suryadin Laoddang, S.Kom",
+ "file_ttd": "",
+ "keterangan_program": "Inkubasi Bisnis Digital Berbasis Artificial Intelligence (AI) · Polbangtan Yogyakarta Magelang · 21–23 Desember 2026",
+ "judul_materi": "MATERI 3 HARI",
+ "materi": [
+  {
+   "label": "HARI 1 · 8 JPL",
+   "tema": "Fondasi dan Riset",
+   "sesi": [
+    [
+     "2 JPL",
+     "Peta digital marketing produk pertanian, pola beli konsumen digital, dan memilih channel jualan"
+    ],
+    [
+     "2 JPL",
+     "Aktivasi akun AI dan dasar menulis perintah (prompt)"
+    ],
+    [
+     "2 JPL",
+     "Riset pasar, persona konsumen, dan analisis kompetitor dengan AI"
+    ],
+    [
+     "2 JPL",
+     "Positioning produk dan penetapan pesan utama"
+    ]
+   ]
+  },
+  {
+   "label": "HARI 2 · 8 JPL",
+   "tema": "Produksi Konten",
+   "sesi": [
+    [
+     "2 JPL",
+     "Copywriting dan storytelling produk pertanian dengan AI"
+    ],
+    [
+     "2 JPL",
+     "Teknik foto dan video produk dengan ponsel (praktik lapangan)"
+    ],
+    [
+     "2 JPL",
+     "Produksi konten per peserta (praktik lapangan)"
+    ],
+    [
+     "2 JPL",
+     "Mengolah gambar dan foto produk dengan AI; editing video pendek"
+    ]
+   ]
+  },
+  {
+   "label": "HARI 3 · 8 JPL",
+   "tema": "Publikasi dan Jualan",
+   "sesi": [
+    [
+     "2 JPL",
+     "Publikasi dan penjadwalan konten TikTok dan Instagram"
+    ],
+    [
+     "2 JPL",
+     "WhatsApp Business, katalog, marketplace, dan alur closing"
+    ],
+    [
+     "2 JPL",
+     "Presentasi karya peserta dan umpan balik"
+    ],
+    [
+     "2 JPL",
+     "Rencana aksi 30 hari"
+    ]
+   ]
+  }
+ ],
+ "capaian": [
+  [
+   "Riset Pasar dengan AI",
+   "Menyusun persona konsumen, analisis kompetitor, dan positioning produk pertanian."
+  ],
+  [
+   "Copywriting dengan AI",
+   "Menulis caption, naskah video, dan deskripsi produk yang menjual."
+  ],
+  [
+   "Konten Visual Produk",
+   "Memotret, merekam, dan mengolah foto serta video produk dengan ponsel dan AI."
+  ],
+  [
+   "Publikasi dan Closing",
+   "Menjadwalkan konten, mengelola WhatsApp Business, dan menyusun rencana aksi 30 hari."
+  ]
+ ],
+ "footer_tim": "Narasumber: <b>Suryadin Laoddang · Muhammad Wafa Nurkholik · Nur Asri Putri</b><br>Mentor: <b>Ammar Mahir Hilmi · Gita Anggi Nurlita</b>",
+ "total_label": "TOTAL 24 JPL"
+}

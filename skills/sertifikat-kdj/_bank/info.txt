@@ -1,0 +1,7 @@
+nama: Sertifikat Pelatihan KDJ
+kategori: Dokumen
+akun: KDJ
+masukan: Data peserta (Google Sheets) + proposal/rundown
+hasil: E-sertifikat PDF 2 halaman per peserta
+ringkas: Sertifikat massal layout resmi KDJ (gaya Kemnaker): logo mitra, nama peserta, tanda tangan, dan halaman materi + capaian kompetensi.
+pembuat: Afa

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{ asset }}/style.css">
+</head>
+<body>
+
+<!-- HALAMAN DEPAN (layout sertifikat KDJ x Kemnaker) -->
+<section class="page kf">
+  <div class="kf-frame"></div>
+  <div class="kf-inner"></div>
+  <div class="kf-bar"></div>
+  <div class="kf-blob1"></div><div class="kf-blob2"></div>
+  <img class="kf-kdj" src="{{ asset }}/logos/logo_kdj.png">
+  {% if c.logo_mitra %}
+  <div class="kf-partner">
+    {% for lg in c.logo_mitra %}{% if not loop.first %}<div class="sep"></div>{% endif %}<img src="{{ lg }}">{% endfor %}
+  </div>
+  {% endif %}
+  <div class="kf-body">
+    <div class="kf-title">SERTIFIKAT</div>
+    <div class="kf-sub">{{ c.subjudul }}</div>
+    <div class="kf-no">Nomor: {{ p.nomor }}</div>
+    <div class="kf-given">Diberikan kepada</div>
+    <div class="kf-name {{ 'long' if p.nama|length > 30 else '' }}">{{ p.nama }}</div>
+    <div class="kf-line"></div>
+    <div class="kf-desc">{{ (c.deskripsi_pendamping if p.peran|lower == 'pendamping' and c.deskripsi_pendamping else c.deskripsi)|safe }}</div>
+    <div class="kf-pills">
+      <span class="n">{{ c.pill_jam }}</span><span class="o">{{ p.peran|title }}</span><span class="n">{{ c.pill_tanggal }}</span>
+    </div>
+    <div class="kf-sign">
+      <div>{{ c.tempat_tanggal }}</div>
+      <div>{{ c.jabatan_ttd }}</div>
+      <div class="ttd">{% if c.file_ttd %}<img src="{{ c.file_ttd }}">{% endif %}</div>
+      <div class="nm">{{ c.nama_ttd }}</div>
+    </div>
+  </div>
+</section>
+
+{% if c.materi %}
+<!-- HALAMAN BELAKANG -->
+<section class="page back">
+  <div class="top"><div class="slash"></div><div class="slash b"></div>
+    <h2>MATERI PROGRAM</h2>
+    <p>{{ c.keterangan_program }}</p>
+  </div>
+  <div class="sechead">{{ c.judul_materi or 'MATERI' }}</div>
+  <div class="days" style="padding-top:3mm">
+    {% for d in c.materi %}
+    <div class="day"><div class="h"><div class="d">{{ d.label }}</div><div class="t">{{ d.tema }}</div></div>
+      <ol>{% for it in d.sesi %}<li><span class="j">{{ it[0] }}</span>{{ it[1] }}</li>{% endfor %}</ol></div>
+    {% endfor %}
+  </div>
+  {% if c.capaian %}
+  <div class="sechead">CAPAIAN KOMPETENSI</div>
+  <div class="skills">
+    {% for k in c.capaian %}<div class="sk"><div class="n">{{ '%02d' % loop.index }}</div><div class="t">{{ k[0] }}</div><div class="d">{{ k[1] }}</div></div>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="backfoot">
+    <div class="fac">{{ c.footer_tim|safe }}</div>
+    <div class="tot">{{ c.total_label }}</div>
+  </div>
+</section>
+{% endif %}
+</body></html>
