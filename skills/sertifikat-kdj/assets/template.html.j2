@@ -21,7 +21,7 @@
     <div class="kf-sub">{{ c.subjudul }}</div>
     <div class="kf-no">Nomor: {{ p.nomor }}</div>
     <div class="kf-given">Diberikan kepada</div>
-    <div class="kf-name {{ 'long' if p.nama|length > 30 else '' }}">{{ p.nama }}</div>
+    <div class="kf-name" style="font-size:{{ [31, (175 / (0.245 * p.nama|length))|round(1)]|min }}pt">{{ p.nama }}</div>
     <div class="kf-line"></div>
     <div class="kf-desc">{{ (c.deskripsi_pendamping if p.peran|lower == 'pendamping' and c.deskripsi_pendamping else c.deskripsi)|safe }}</div>
     <div class="kf-pills">

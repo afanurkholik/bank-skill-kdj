@@ -15,7 +15,7 @@ Hasil: satu PDF per orang (A4 landscape, 2 halaman) + satu PDF gabungan semua pe
 - Latar putih, bingkai navy membulat, garis oranye tipis di dalamnya, strip oranye di kiri.
 - Logo KDJ kiri atas; logo mitra kanan atas (dipisah garis tipis).
 - "SERTIFIKAT" Montserrat ExtraBold navy, subjudul oranye huruf renggang, nomor sertifikat.
-- "Diberikan kepada" + nama besar oranye (otomatis mengecil kalau > 30 karakter) + garis navy gradasi.
+- "Diberikan kepada" + nama besar oranye (ukurannya otomatis mengecil sesuai panjang nama, selalu satu baris) + garis navy gradasi.
 - Paragraf keterangan (Inter), 3 pill: jam pelajaran (navy), peran Peserta/Pendamping (oranye), tanggal (navy).
 - Satu tanda tangan: Pimpinan Kampus Dosen Jualan, Suryadin Laoddang, S.Kom.
 - Ornamen kanan bawah: blok navy-teal + blok oranye.

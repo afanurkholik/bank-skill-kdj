@@ -66,7 +66,7 @@ async def main():
 
     env = Environment(loader=FileSystemLoader(str(ASSET)), autoescape=True)
     tpl = env.get_template("template.html.j2")
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     tmp = out / "_render.html"
 
     pdfs = []

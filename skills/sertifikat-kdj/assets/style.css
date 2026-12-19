@@ -93,7 +93,7 @@ body{ font-family:'Poppins',sans-serif; color:var(--ink); -webkit-print-color-ad
 .kf-sub{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:10.5pt; letter-spacing:.32em; color:#E95411; margin-top:4mm; }
 .kf-no{ font-size:9pt; color:#22596B; margin-top:2.5mm; }
 .kf-given{ font-size:11pt; color:#22596B; margin-top:7mm; }
-.kf-name{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:31pt; color:#E95411; margin-top:2mm; line-height:1.15; }
+.kf-name{ white-space:nowrap; font-family:'Montserrat',sans-serif; font-weight:800; font-size:31pt; color:#E95411; margin-top:2mm; line-height:1.15; }
 .kf-name.long{ font-size:24pt; }
 .kf-line{ width:153mm; height:1.3mm; border-radius:1mm; background:linear-gradient(90deg,#162542,#22596B); margin-top:3mm; }
 .kf-desc{ font-size:11pt; line-height:1.72; color:#162542; margin-top:5mm; width:180mm; }
