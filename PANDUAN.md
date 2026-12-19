@@ -38,9 +38,10 @@ Satu baris per contoh, dipisah tanda `|`:
 ```
 contoh1.jpg | https://www.instagram.com/p/xxxx/ | Judul singkat postingannya
 contoh2.jpg | | Contoh tanpa link juga boleh
+slide01.jpg | Materi-Workshop.pdf#page=1 | Link ke file di _bank (misal PDF) juga bisa
 ```
 
-Gambar sebaiknya JPG/PNG, rasio 4:5 (misal 800×1000), maksimal sekitar 300 KB biar situs tetap ringan.
+Gambar sebaiknya JPG/PNG: rasio 4:5 untuk cover postingan (misal 800×1000), atau 16:9 untuk slide (misal 800×450, otomatis tampil lebar), maksimal sekitar 300 KB biar situs tetap ringan.
 
 ## Cara upload lewat web GitHub (tanpa coding)
 

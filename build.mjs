@@ -43,6 +43,21 @@ const walk = (dir, base = dir) => fs.readdirSync(dir, { withFileTypes: true }).f
   return e.isDirectory() ? walk(p, base) : [path.relative(base, p)];
 });
 
+// ukuran gambar dari header JPEG/PNG, untuk tahu gambar lebar (slide 16:9) atau tegak (cover 4:5)
+const isWide = (file) => {
+  const b = fs.readFileSync(file);
+  if (b[0] === 0x89 && b[1] === 0x50) return b.readUInt32BE(16) > b.readUInt32BE(20);
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i < b.length - 9; ) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7) > b.readUInt16BE(i + 5);
+      i += 2 + len;
+    }
+  }
+  return false;
+};
+
 const catalog = [];
 const errors = [];
 const IMG = /\.(jpe?g|png|webp|gif)$/i;
@@ -67,12 +82,22 @@ for (const slug of fs.readdirSync(SKILLS).sort()) {
   if (fs.existsSync(cFile)) {
     for (const line of fs.readFileSync(cFile, "utf8").split(/\r?\n/)) {
       if (!line.trim() || line.trim().startsWith("#")) continue;
-      const [img = "", url = "", judul = ""] = line.split("|").map((s) => s.trim());
+      let [img = "", url = "", judul = ""] = line.split("|").map((s) => s.trim());
       const src = path.join(dir, "_bank", img);
       if (img && IMG.test(img) && fs.existsSync(src)) {
         const out = `${slug}--${img.replace(/[^\w.-]/g, "_")}`;
         fs.copyFileSync(src, path.join(DIST, "contoh", out));
-        contoh.push({ img: `contoh/${out}`, url, judul });
+        // link ke file lokal di _bank (misal PDF): salin juga, link diarahkan ke salinannya
+        if (url && !/^https?:\/\//i.test(url)) {
+          const [file, hash = ""] = url.split("#");
+          const local = path.join(dir, "_bank", file);
+          if (fs.existsSync(local)) {
+            const outF = `${slug}--${file.replace(/[^\w.-]/g, "_")}`;
+            fs.copyFileSync(local, path.join(DIST, "contoh", outF));
+            url = `contoh/${outF}${hash ? "#" + hash : ""}`;
+          } else { errors.push(`${slug}: file "${file}" tidak ditemukan di _bank/`); url = ""; }
+        }
+        contoh.push({ img: `contoh/${out}`, url, judul, lebar: isWide(src) });
       } else if (img) errors.push(`${slug}: gambar "${img}" tidak ditemukan di _bank/`);
     }
   }
