@@ -1,0 +1,7 @@
+nama: Video Testimoni KDJ
+kategori: Video
+akun: KDJ
+masukan: Video testimoni portrait
+hasil: Reels + cover + caption
+ringkas: Testimoni alumni dipadatkan jadi Reels 9:16 dengan logo, hook, b-roll, CTA, cover, dan caption.
+pembuat: Afa

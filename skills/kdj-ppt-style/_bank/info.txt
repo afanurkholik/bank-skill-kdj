@@ -1,0 +1,7 @@
+nama: PPT Gaya KDJ
+kategori: Slide
+akun: KDJ
+masukan: Materi ajar
+hasil: Deck presentasi
+ringkas: Slide mengajar gaya Kampus Dosen Jualan: putih, aksen oranye dan biru tua, ruang logo kiri atas.
+pembuat: Afa

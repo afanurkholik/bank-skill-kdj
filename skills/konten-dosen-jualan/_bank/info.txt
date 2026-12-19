@@ -1,0 +1,7 @@
+nama: Konten Dosen Jualan
+kategori: Naskah
+akun: KDJ / DJ
+masukan: Cerita mentah
+hasil: Hook + naskah + caption
+ringkas: Dari cerita mentah jadi sudut konten, hook, naskah carousel, single post, atau Reels, sampai caption sesuai brand.
+pembuat: Afa

@@ -1,0 +1,7 @@
+nama: Carousel Don't vs Do
+kategori: Carousel
+akun: KDJ / DJ
+masukan: Topik atau kesalahan umum
+hasil: Carousel 6 slide
+ringkas: Carousel perbandingan Don't vs Do dengan skenario lapangan yang relatable.
+pembuat: Afa

@@ -1,0 +1,7 @@
+nama: Carousel Berita Viral
+kategori: Carousel
+akun: KDJ
+masukan: Link berita
+hasil: Carousel + caption
+ringkas: Berita yang lagi ramai jadi carousel gaya majalah: cover foto penuh, slide editorial putih, fakta terverifikasi.
+pembuat: Afa
