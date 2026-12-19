@@ -39,25 +39,26 @@ header{background:var(--hero);color:#fff;transition:background .25s}
 .hero p a{color:#fff;font-weight:800}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 
-/* tumpukan thumbnail hero */
-.deck{position:relative;height:clamp(300px,34vw,400px);perspective:1200px}
+/* tumpukan thumbnail hero: posisi tiap kartu diatur script lewat --tx --ty --rot --s */
+.deck{position:relative;height:clamp(300px,34vw,400px);perspective:1100px;touch-action:pan-y}
+.h-t{display:none}@media(hover:none){.h-m{display:none}.h-t{display:inline}}
 .deck .hint{position:absolute;right:0;bottom:-30px;font-size:13px;font-weight:600;opacity:.85}
 .tb{position:absolute;top:50%;left:50%;width:clamp(130px,15vw,176px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#000;color:#fff;text-decoration:none;
- transform:translate(-50%,-50%) translateX(var(--x)) translateY(var(--y)) rotate(var(--r));box-shadow:0 14px 30px rgba(0,0,0,.35);
- transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s;z-index:var(--z)}
-.tb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.tb .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px;background:linear-gradient(transparent 45%,rgba(0,0,0,.85));opacity:0;transition:opacity .3s}
-.tb .ov b{font-size:13px;line-height:1.25}
-.tb .ov i{font-style:normal;align-self:flex-start;background:#ffe600;color:#000;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;transform:rotate(-3deg)}
-.tb .play{position:absolute;left:50%;top:42%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,0,0,.92);display:grid;place-items:center;transform:scale(.4);opacity:0;transition:transform .3s,opacity .3s}
+ transform:translate(-50%,-50%) translate3d(var(--tx),var(--ty),0) rotate(var(--rot)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s));
+ box-shadow:0 14px 30px rgba(0,0,0,var(--sh,.32));filter:brightness(var(--br,1)) saturate(var(--br,1));
+ transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1),filter .5s ease;will-change:transform}
+.tb.tilt{transition:transform .18s ease-out,box-shadow .6s cubic-bezier(.22,1,.36,1),filter .5s ease}
+.tb img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--zoom,1));transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.tb .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px;background:linear-gradient(transparent 45%,rgba(0,0,0,.85));opacity:0;transition:opacity .45s ease}
+.tb .ov b{font-size:13px;line-height:1.25;transform:translateY(8px);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tb .ov i{font-style:normal;align-self:flex-start;background:#ffe600;color:#000;font-weight:800;font-size:12px;padding:4px 8px;border-radius:6px;transform:translateY(10px) rotate(-3deg);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tb .play{position:absolute;left:50%;top:42%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,0,0,.92);display:grid;place-items:center;transform:scale(.5);opacity:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .35s ease}
 .tb .play::after{content:"";margin-left:4px;border-left:16px solid #fff;border-block:10px solid transparent}
-.tb .ring{position:absolute;right:-14px;top:-14px;width:84px;height:84px;border:5px solid #ff2a2a;border-radius:50%;opacity:0;transform:scale(.6);transition:transform .35s,opacity .35s}
-.deck:hover .tb{transform:translate(-50%,-50%) translateX(var(--sx)) translateY(var(--y)) rotate(var(--sr));filter:saturate(.75) brightness(.8)}
-.deck .tb:hover,.deck .tb:focus-visible{z-index:20;filter:none;transform:translate(-50%,-50%) translateX(var(--sx)) translateY(-14px) rotate(0) scale(1.16);box-shadow:0 26px 50px rgba(0,0,0,.5)}
-.tb:hover img,.tb:focus-visible img{transform:scale(1.06)}
-.tb:hover .ov,.tb:focus-visible .ov{opacity:1}
-.tb:hover .play,.tb:focus-visible .play{opacity:1;transform:scale(1)}
-.tb:hover .ring,.tb:focus-visible .ring{opacity:1;transform:scale(1)}
+.tb .ring{position:absolute;right:-14px;top:-14px;width:84px;height:84px;border:5px solid #ff2a2a;border-radius:50%;opacity:0;transform:scale(.6) rotate(-40deg);transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .4s ease}
+.tb.on{--zoom:1.06}
+.tb.on .ov{opacity:1}.tb.on .ov b,.tb.on .ov i{transform:none}.tb.on .ov i{transform:rotate(-3deg)}
+.tb.on .play{opacity:1;transform:scale(1)}
+.tb.on .ring{opacity:1;transform:scale(1) rotate(0)}
 </style>
 <header>
   <div class="wrap">
@@ -71,7 +72,7 @@ header{background:var(--hero);color:#fff;transition:background .25s}
         <h1>Skill tim KDJ, lengkap dengan hasil jadinya.</h1>
         <p>Pilih skill, lihat contoh hasilnya, lalu download dan pasang di Claude-mu. Punya skill baru? <a href="#cara">Upload ke sini</a>.</p>
       </div>
-      <div class="deck" id="deck"><span class="hint">Arahkan kursor ke thumbnail</span></div>
+      <div class="deck" id="deck"><span class="hint"><span class="h-m">Arahkan kursor ke thumbnail</span><span class="h-t">Ketuk thumbnail untuk lihat skill-nya</span></span></div>
     </div>
   </div>
 </header>
@@ -163,15 +164,37 @@ $("theme").addEventListener("click",()=>{const t=isDark()?"light":"dark";documen
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);
 paint();
 
-// tumpukan thumbnail di hero
+// tumpukan thumbnail di hero: konten KDJ di tengah, DJ di samping
 function deck(){
- const pick=S.flatMap(s=>s.contoh.filter(c=>!c.lebar).slice(0,1).map(c=>({...c,slug:s.slug,nama:s.nama}))).slice(0,5);
+ const rank=s=>/KDJ/.test(s.akun)?0:/DJ/.test(s.akun)?1:2;
+ const pool=S.map(s=>({s,c:s.contoh.find(c=>!c.lebar)})).filter(x=>x.c);
+ const kdj=pool.filter(x=>rank(x.s)===0),dj=pool.filter(x=>rank(x.s)===1),lain=pool.filter(x=>rank(x.s)===2);
+ const pick=[...kdj.slice(0,3),...dj.slice(0,2)];
+ for(const x of [...kdj.slice(3),...dj.slice(2),...lain])if(pick.length<5)pick.push(x);
  if(!pick.length)return;
- const n=pick.length,mid=(n-1)/2;
- $("deck").insertAdjacentHTML("afterbegin",pick.map((c,i)=>{const k=i-mid;
-  return `<a class="tb" href="#${esc(c.slug)}" style="--x:${k*13}%;--y:${Math.abs(k)*10}px;--r:${k*6}deg;--sx:${k*58}%;--sr:${k*3}deg;--z:${10-Math.round(Math.abs(k)*2)}" aria-label="Lihat skill ${esc(c.nama)}">
-   <img src="${esc(c.img)}" alt="" loading="eager"><span class="ring"></span><span class="play"></span>
-   <span class="ov"><i>LIHAT SKILLNYA →</i><b>${esc(c.nama)}</b></span></a>`}).join(""));
+ const slot=[0,-1,1,-2,2],el=$("deck");
+ el.insertAdjacentHTML("afterbegin",pick.map((x,i)=>`<a class="tb" data-k="${slot[i]}" href="#${esc(x.s.slug)}" aria-label="Lihat skill ${esc(x.s.nama)}">
+   <img src="${esc(x.c.img)}" alt="" loading="eager"><span class="ring"></span><span class="play"></span>
+   <span class="ov"><i>LIHAT SKILLNYA →</i><b>${esc(x.s.nama)}</b></span></a>`).join(""));
+ const cards=[...el.querySelectorAll(".tb")];
+ const set=(c,o)=>{for(const k in o)c.style.setProperty("--"+k,o[k])};
+ const lay=a=>cards.forEach(c=>{const k=+c.dataset.k;
+  if(a===null){set(c,{tx:k*13+"%",ty:Math.abs(k)*10+"px",rot:k*6+"deg",s:1,br:1,sh:.32,rx:"0deg",ry:"0deg"});c.style.zIndex=10-Math.abs(k)*2;c.classList.remove("on");return}
+  const d=k-a,on=d===0,push=on?0:Math.sign(d)*(26-Math.min(Math.abs(d),2)*6);
+  set(c,{tx:(k*58+push)+"%",ty:on?"-16px":Math.abs(d)*6+"px",rot:on?"0deg":d*3+"deg",s:on?1.14:1-Math.min(Math.abs(d),2)*.04,br:on?1:.78,sh:on?.5:.28});
+  if(!on)set(c,{rx:"0deg",ry:"0deg"});
+  c.style.zIndex=on?30:20-Math.abs(d)*2;c.classList.toggle("on",on)});
+ lay(null);
+ let cur=null,raf=0,last=null;
+ const ks=cards.map(c=>+c.dataset.k),kmin=Math.min(...ks),kmax=Math.max(...ks);
+ const zone=e=>{const r=el.getBoundingClientRect(),w=cards[0].offsetWidth;
+  return Math.max(kmin,Math.min(kmax,Math.round((e.clientX-(r.left+r.width/2))/(w*.58))))};
+ const tilt=e=>{const c=cards.find(c=>+c.dataset.k===cur);if(!c||e.pointerType!=="mouse")return;const r=c.getBoundingClientRect();
+  c.classList.add("tilt");set(c,{ry:Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width-.5))*12+"deg",rx:Math.max(-1,Math.min(1,.5-(e.clientY-r.top)/r.height))*10+"deg"})};
+ el.addEventListener("pointermove",e=>{last=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const k=zone(last);
+  if(k!==cur){cards.forEach(c=>c.classList.remove("tilt"));cur=k;lay(cur)}else tilt(last)})});
+ el.addEventListener("pointerleave",()=>{cur=null;cards.forEach(c=>c.classList.remove("tilt"));lay(null)});
+ cards.forEach(c=>{c.addEventListener("focus",()=>{cur=+c.dataset.k;lay(cur)});c.addEventListener("blur",()=>{cur=null;lay(null)})});
 }
 
 function chips(){$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
