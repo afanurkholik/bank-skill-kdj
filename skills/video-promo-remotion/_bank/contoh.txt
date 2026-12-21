@@ -1,0 +1,5 @@
+# Contoh hasil. Satu baris per contoh:
+# nama-file-gambar.jpg | link postingan | judul singkat
+contoh1.jpg | | Hook: "Beras sama-sama 1 kg... kok beda rasa?"
+contoh2.jpg | | Isi: 3 keunggulan muncul bergantian
+contoh3.jpg | | Ajakan: harga + tombol Chat WA

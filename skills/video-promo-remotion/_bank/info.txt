@@ -1,0 +1,7 @@
+nama: Video Promo Produk (Remotion)
+kategori: Video
+akun: KDJ / DJ / UMKM peserta
+masukan: Foto produk + hook, 3 keunggulan, harga, ajakan
+hasil: Video vertikal 9:16 15 detik (MP4)
+ringkas: Claude menulis kode video Remotion dari foto dan naskah Hook-Isi-Ajakan, lalu me-render jadi MP4 siap posting.
+pembuat: Wafa
